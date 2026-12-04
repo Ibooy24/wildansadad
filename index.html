@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Monica ❤️ Merry Christmas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #285b51, #071c25 75%);
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #ffe4a3;
+    text-shadow: 0 0 20px #ffc75e;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #f9e8d0;
+    margin-bottom: 45px;
+    font-size: 17px;
+}
+
+.gift {
+    width: 160px;
+    height: 145px;
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 30px;
+    animation: floating 2s infinite;
+    perspective: 600px;
+}
+
+.gift-box {
+    width: 150px;
+    height: 105px;
+    background: linear-gradient(135deg, #ff5263, #a90025);
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #0007;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    left: 62px;
+    width: 25px;
+    height: 100%;
+    background: linear-gradient(90deg, #f8c85e, #fff0a4);
+}
+
+.gift-lid {
+    width: 170px;
+    height: 32px;
+    background: #ef344a;
+    position: absolute;
+    top: 35px;
+    left: -5px;
+    border-radius: 6px;
+    z-index: 3;
+    transition: 1s;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 72px;
+    width: 25px;
+    height: 100%;
+    background: #ffdc78;
+}
+
+.ribbon {
+    position: absolute;
+    top: 5px;
+    left: 62px;
+    width: 40px;
+    height: 35px;
+    border: 8px solid #ffdc78;
+    border-radius: 50%;
+}
+
+.gift.open .gift-lid {
+    transform: translate(-35px, -95px) rotate(-30deg);
+}
+
+.gift.open {
+    animation: none;
+}
+
+.instruction {
+    color: #ffdfa0;
+    animation: pulse 1.5s infinite;
+}
+
+button {
+    border: none;
+    padding: 13px 27px;
+    margin: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffe49c, #d8a83e);
+    color: #442b15;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #ffd978;
+}
+
+.message {
+    display: none;
+    max-width: 430px;
+    padding: 28px 22px;
+    margin-top: 20px;
+    border: 1px solid #eacb8b;
+    border-radius: 18px;
+    background: #ffffff12;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 30px #ffd97833;
+}
+
+.message.show {
+    display: block;
+    animation: appear 1.5s ease;
+}
+
+.message h2 {
+    color: #ffe2a0;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.message p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.letter {
+    display: none;
+    max-width: 430px;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 15px;
+    color: #563b29;
+    background: #fff2d4;
+    box-shadow: 0 0 35px #ffdf9b55;
+    line-height: 1.9;
+    animation: appear 1s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h2 {
+    color: #a32c39;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    font-size: 16px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 1;
+    animation: heartUp 5s linear forwards;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snowFall linear forwards;
+    z-index: 1;
+}
+
+.music {
+    position: fixed;
+    right: 15px;
+    top: 15px;
+    z-index: 5;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+🎵 Music OFF
+</button>
+
+<div class="container">
+
+    <h1>Merry Christmas</h1>
+    <div class="subtitle">
+        A Special Gift For Someone Special ❤️
+    </div>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        <div class="ribbon"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+    </div>
+
+    <p class="instruction" id="instruction">
+        🎁 Klik hadiah ini, Monica!
+    </p>
+
+    <div class="message" id="message">
+        <h2>Dear Monica ❤️</h2>
+
+        <p>
+            Selamat Hari Natal, Monica! 🎄<br><br>
+
+            Semoga Natal ini membawa kebahagiaan,
+            kedamaian, dan banyak alasan
+            untuk tersenyum.<br><br>
+
+            Ada satu hadiah kecil yang ingin
+            aku berikan untukmu...<br><br>
+
+            Bukan sesuatu yang mahal,
+            tetapi sesuatu yang dibuat
+            dengan penuh perhatian. ❤️
+        </p>
+
+        <button onclick="openLetter()">
+            💌 Buka Surat Rahasia
+        </button>
+    </div>
+
+    <div class="letter" id="letter">
+        <h2>💌 A Letter For Monica</h2>
+
+        <p>
+            Dear Monica,<br><br>
+
+            Mungkin hadiah ini sederhana,
+            tetapi aku ingin kamu tahu bahwa
+            kamu layak mendapatkan hal-hal
+            indah dalam hidup.<br><br>
+
+            Semoga senyummu tidak pernah hilang,
+            langkahmu selalu diberi kemudahan,
+            dan harapan-harapanmu menjadi nyata.<br><br>
+
+            Terima kasih telah menjadi seseorang
+            yang istimewa.<br><br>
+
+            Jangan lupa bahagia, Monica. ❤️<br><br>
+
+            <b>With Love,<br>
+            Someone Who Wishes You Happiness ❤️</b>
+        </p>
+
+        <button onclick="showHearts()">
+            ❤️ Send Love
+        </button>
+    </div>
+
+</div>
+
+<script>
+let opened = false;
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let noteIndex = 0;
+
+// Buka kado
+function openGift() {
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("gift").classList.add("open");
+    document.getElementById("message").classList.add("show");
+    document.getElementById("instruction").style.display = "none";
+
+    showHearts();
+}
+
+// Buka surat
+function openLetter() {
+    document.getElementById("letter").classList.add("show");
+
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    showHearts();
+}
+
+// Hati beterbangan
+function showHearts() {
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = ["❤️", "💕", "💖", "✨"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6500);
+    }
+}
+
+// Salju
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 18) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+}
+
+setInterval(createSnow, 250);
+
+// Musik melodi original menggunakan Web Audio API
+function playNote(frequency, duration) {
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.08, audioContext.currentTime + 0.05
+    );
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001, audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        clearInterval(musicTimer);
+        musicPlaying = false;
+        document.getElementById("musicBtn").innerHTML = "🎵 Music OFF";
+        return;
+    }
+
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) {
+        alert("Browser tidak mendukung musik.");
+        return;
+    }
+
+    audioContext = audioContext || new Audio();
+
+    audioContext.resume().then(() => {
+        const melody = [
+            523.25, 659.25, 783.99, 659.25,
+            587.33, 698.46, 880, 698.46,
+            523.25, 659.25, 783.99, 1046.50,
+            783.99, 659.25, 587.33, 523.25
+        ];
+
+        musicPlaying = true;
+        document.getElementById("musicBtn").innerHTML = "🎵 Music ON";
+
+        musicTimer = setInterval(() => {
+            playNote(melody[noteIndex], 0.65);
+            noteIndex = (noteIndex + 1) % melody.length;
+        }, 700);
+    });
+}
+</script>
+
+</body>
+</html>
